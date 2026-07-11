@@ -3,14 +3,16 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, ShoppingBag, Heart, Menu, X, ChevronDown } from "lucide-react";
+import { Search, ShoppingBag, Heart, Menu, X, ChevronDown, UserRound } from "lucide-react";
 import { cn } from "@/utils/cn";
+import AuthDialog from "@/components/common/AuthDialog";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
+  const [authDialogOpen, setAuthDialogOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -90,7 +92,7 @@ export default function Navbar() {
               ))}
             </nav>
 
-            {/* Search, Wishlist, Cart, Mobile Menu Icons */}
+            {/* Search, User, Wishlist, Cart, Mobile Menu Icons */}
             <div className="flex items-center space-x-5">
               <button
                 onClick={() => setSearchOpen(true)}
@@ -98,6 +100,14 @@ export default function Navbar() {
                 aria-label="Search Catalog"
               >
                 <Search className="w-5 h-5 stroke-[1.5]" />
+              </button>
+
+              <button
+                onClick={() => setAuthDialogOpen(true)}
+                className="text-brand-charcoal dark:text-brand-cream hover:text-brand-maroon dark:hover:text-brand-gold transition-colors cursor-pointer"
+                aria-label="Sign In"
+              >
+                <UserRound className="w-5 h-5 stroke-[1.5]" />
               </button>
 
               <Link
@@ -227,6 +237,9 @@ export default function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Auth Dialog */}
+      <AuthDialog open={authDialogOpen} onOpenChange={setAuthDialogOpen} />
     </>
   );
 }
